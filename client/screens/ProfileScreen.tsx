@@ -3,6 +3,7 @@ import { View, StyleSheet, Image, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { LinearGradient } from "expo-linear-gradient";
 import { Feather } from "@expo/vector-icons";
 
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
@@ -21,7 +22,7 @@ export default function ProfileScreen() {
     { icon: "dollar-sign", label: "Currency", value: "USD" },
     { icon: "bell", label: "Notifications", value: "On" },
     { icon: "shield", label: "Privacy", value: "" },
-    { icon: "help-circle", label: "Help & Support", value: "" },
+    { icon: "help-circle", label: "Help", value: "" },
   ];
 
   return (
@@ -35,18 +36,18 @@ export default function ProfileScreen() {
       scrollIndicatorInsets={{ bottom: insets.bottom }}
     >
       <View style={styles.profileSection}>
-        <View
-          style={[
-            styles.avatarContainer,
-            { backgroundColor: BudgetColors.primaryLight },
-          ]}
+        <LinearGradient
+          colors={[BudgetColors.primaryLight, BudgetColors.accent]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.avatarContainer}
         >
           <Image
             source={require("../../assets/images/avatar-preset.png")}
             style={styles.avatar}
             resizeMode="cover"
           />
-        </View>
+        </LinearGradient>
         <ThemedText type="h3" style={styles.name}>
           Budget Buddy
         </ThemedText>
@@ -63,7 +64,7 @@ export default function ProfileScreen() {
           Settings
         </ThemedText>
         <View
-          style={[styles.settingsCard, { backgroundColor: theme.backgroundDefault }]}
+          style={[styles.settingsCard, { backgroundColor: theme.backgroundDefault, borderColor: BudgetColors.border }]}
         >
           {settingsItems.map((item, index) => (
             <Pressable
@@ -72,22 +73,20 @@ export default function ProfileScreen() {
                 styles.settingsItem,
                 index < settingsItems.length - 1 && {
                   borderBottomWidth: 1,
-                  borderBottomColor: theme.border,
+                  borderBottomColor: BudgetColors.border,
                 },
               ]}
             >
-              <View
-                style={[
-                  styles.iconContainer,
-                  { backgroundColor: BudgetColors.primaryLight },
-                ]}
+              <LinearGradient
+                colors={[BudgetColors.primaryLight, BudgetColors.primarySoft]}
+                style={styles.iconContainer}
               >
                 <Feather
                   name={item.icon as any}
                   size={18}
                   color={BudgetColors.primary}
                 />
-              </View>
+              </LinearGradient>
               <ThemedText type="body" style={styles.settingsLabel}>
                 {item.label}
               </ThemedText>
@@ -103,7 +102,7 @@ export default function ProfileScreen() {
                 <Feather
                   name="chevron-right"
                   size={18}
-                  color={theme.textSecondary}
+                  color={BudgetColors.textSecondary}
                 />
               </View>
             </Pressable>
@@ -117,7 +116,7 @@ export default function ProfileScreen() {
         </ThemedText>
         <ThemedText
           type="small"
-          style={[styles.footerSubtext, { color: theme.textSecondary }]}
+          style={[styles.footerSubtext, { color: BudgetColors.primary }]}
         >
           Made with love
         </ThemedText>
@@ -132,15 +131,16 @@ const styles = StyleSheet.create({
     marginBottom: Spacing["2xl"],
   },
   avatarContainer: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    overflow: "hidden",
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    padding: 4,
     marginBottom: Spacing.md,
   },
   avatar: {
     width: "100%",
     height: "100%",
+    borderRadius: 55,
   },
   name: {
     marginBottom: Spacing.xs,
@@ -155,8 +155,9 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   settingsCard: {
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.xl,
     overflow: "hidden",
+    borderWidth: 1,
   },
   settingsItem: {
     flexDirection: "row",
@@ -164,15 +165,16 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
   },
   iconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
     marginRight: Spacing.md,
   },
   settingsLabel: {
     flex: 1,
+    fontWeight: "500",
   },
   settingsRight: {
     flexDirection: "row",
@@ -184,6 +186,6 @@ const styles = StyleSheet.create({
   },
   footerSubtext: {
     marginTop: Spacing.xs,
-    opacity: 0.6,
+    fontWeight: "600",
   },
 });

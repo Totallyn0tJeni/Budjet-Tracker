@@ -1,5 +1,6 @@
 import React from "react";
 import { StyleSheet, Pressable } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -7,7 +8,6 @@ import Animated, {
 } from "react-native-reanimated";
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { useTheme } from "@/hooks/useTheme";
 import { Shadows, BudgetColors } from "@/constants/theme";
 
 interface FABProps {
@@ -17,7 +17,6 @@ interface FABProps {
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export function FAB({ onPress }: FABProps) {
-  const { theme } = useTheme();
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -25,7 +24,7 @@ export function FAB({ onPress }: FABProps) {
   }));
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.9, { damping: 15, stiffness: 200 });
+    scale.value = withSpring(0.85, { damping: 15, stiffness: 200 });
   };
 
   const handlePressOut = () => {
@@ -42,14 +41,16 @@ export function FAB({ onPress }: FABProps) {
       onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={[
-        styles.fab,
-        { backgroundColor: BudgetColors.primary },
-        Shadows.fab,
-        animatedStyle,
-      ]}
+      style={[styles.fab, Shadows.fab, animatedStyle]}
     >
-      <Feather name="plus" size={28} color="#FFFFFF" />
+      <LinearGradient
+        colors={[BudgetColors.primary, BudgetColors.accent]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.gradient}
+      >
+        <Feather name="plus" size={28} color="#FFFFFF" />
+      </LinearGradient>
     </AnimatedPressable>
   );
 }
@@ -57,11 +58,15 @@ export function FAB({ onPress }: FABProps) {
 const styles = StyleSheet.create({
   fab: {
     position: "absolute",
-    bottom: 90,
+    bottom: 100,
     alignSelf: "center",
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    overflow: "hidden",
+  },
+  gradient: {
+    flex: 1,
     alignItems: "center",
     justifyContent: "center",
   },

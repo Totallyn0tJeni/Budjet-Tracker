@@ -4,13 +4,12 @@ import {
   StyleSheet,
   TextInput,
   Pressable,
-  ScrollView,
-  Platform,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 
@@ -81,15 +80,15 @@ export default function AddTransactionScreen() {
         paddingHorizontal: Spacing.lg,
       }}
     >
-      <View style={styles.amountSection}>
+      <View style={[styles.amountSection, { backgroundColor: BudgetColors.primarySoft }]}>
         <ThemedText
           type="small"
-          style={[styles.label, { color: theme.textSecondary }]}
+          style={[styles.label, { color: BudgetColors.textSecondary }]}
         >
           Amount
         </ThemedText>
         <View style={styles.amountRow}>
-          <ThemedText type="h1" style={styles.dollarSign}>
+          <ThemedText type="h1" style={[styles.dollarSign, { color: BudgetColors.primary }]}>
             $
           </ThemedText>
           <TextInput
@@ -97,7 +96,7 @@ export default function AddTransactionScreen() {
             value={amount}
             onChangeText={setAmount}
             placeholder="0.00"
-            placeholderTextColor={theme.textSecondary}
+            placeholderTextColor={BudgetColors.textSecondary}
             keyboardType="decimal-pad"
             autoFocus
           />
@@ -117,8 +116,8 @@ export default function AddTransactionScreen() {
               styles.typeButton,
               {
                 backgroundColor:
-                  type === "expense" ? theme.error + "20" : theme.backgroundDefault,
-                borderColor: type === "expense" ? theme.error : theme.border,
+                  type === "expense" ? BudgetColors.error + "30" : theme.backgroundDefault,
+                borderColor: type === "expense" ? BudgetColors.errorDark : BudgetColors.border,
               },
             ]}
             onPress={() => {
@@ -128,14 +127,14 @@ export default function AddTransactionScreen() {
           >
             <Feather
               name="arrow-down-circle"
-              size={20}
-              color={type === "expense" ? theme.error : theme.textSecondary}
+              size={22}
+              color={type === "expense" ? BudgetColors.errorDark : theme.textSecondary}
             />
             <ThemedText
               type="body"
               style={[
                 styles.typeLabel,
-                { color: type === "expense" ? theme.error : theme.text },
+                { color: type === "expense" ? BudgetColors.errorDark : theme.text },
               ]}
             >
               Expense
@@ -146,8 +145,8 @@ export default function AddTransactionScreen() {
               styles.typeButton,
               {
                 backgroundColor:
-                  type === "income" ? theme.success + "20" : theme.backgroundDefault,
-                borderColor: type === "income" ? theme.success : theme.border,
+                  type === "income" ? BudgetColors.success + "40" : theme.backgroundDefault,
+                borderColor: type === "income" ? BudgetColors.successDark : BudgetColors.border,
               },
             ]}
             onPress={() => {
@@ -157,14 +156,14 @@ export default function AddTransactionScreen() {
           >
             <Feather
               name="arrow-up-circle"
-              size={20}
-              color={type === "income" ? theme.success : theme.textSecondary}
+              size={22}
+              color={type === "income" ? BudgetColors.successDark : theme.textSecondary}
             />
             <ThemedText
               type="body"
               style={[
                 styles.typeLabel,
-                { color: type === "income" ? theme.success : theme.text },
+                { color: type === "income" ? BudgetColors.successDark : theme.text },
               ]}
             >
               Income
@@ -189,9 +188,9 @@ export default function AddTransactionScreen() {
                 {
                   backgroundColor:
                     category === cat.id
-                      ? cat.color + "40"
+                      ? cat.color + "50"
                       : theme.backgroundDefault,
-                  borderColor: category === cat.id ? cat.color : theme.border,
+                  borderColor: category === cat.id ? cat.color : BudgetColors.border,
                 },
               ]}
               onPress={() => {
@@ -202,10 +201,10 @@ export default function AddTransactionScreen() {
               <View
                 style={[
                   styles.categoryIcon,
-                  { backgroundColor: cat.color + "60" },
+                  { backgroundColor: cat.color + "70" },
                 ]}
               >
-                <Feather name={cat.icon as any} size={18} color={cat.color} />
+                <Feather name={cat.icon as any} size={18} color="#FFFFFF" />
               </View>
               <ThemedText type="small" style={styles.categoryLabel} numberOfLines={1}>
                 {cat.name}
@@ -220,7 +219,7 @@ export default function AddTransactionScreen() {
           type="small"
           style={[styles.label, { color: theme.textSecondary }]}
         >
-          Description (optional)
+          Note (optional)
         </ThemedText>
         <TextInput
           style={[
@@ -228,7 +227,7 @@ export default function AddTransactionScreen() {
             {
               backgroundColor: theme.backgroundDefault,
               color: theme.text,
-              borderColor: theme.border,
+              borderColor: BudgetColors.border,
             },
           ]}
           value={description}
@@ -240,27 +239,26 @@ export default function AddTransactionScreen() {
       </View>
 
       <Pressable
-        style={[
-          styles.saveButton,
-          {
-            backgroundColor: isValid
-              ? BudgetColors.primary
-              : theme.backgroundSecondary,
-            opacity: saving ? 0.7 : 1,
-          },
-        ]}
+        style={[styles.saveButton, { opacity: saving ? 0.7 : 1 }]}
         onPress={handleSave}
         disabled={!isValid || saving}
       >
-        <ThemedText
-          type="body"
-          style={[
-            styles.saveButtonText,
-            { color: isValid ? "#FFFFFF" : theme.textSecondary },
-          ]}
+        <LinearGradient
+          colors={isValid ? [BudgetColors.primary, BudgetColors.accent] : [BudgetColors.border, BudgetColors.border]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.saveGradient}
         >
-          {saving ? "Saving..." : "Add Transaction"}
-        </ThemedText>
+          <ThemedText
+            type="body"
+            style={[
+              styles.saveButtonText,
+              { color: isValid ? "#FFFFFF" : theme.textSecondary },
+            ]}
+          >
+            {saving ? "Saving..." : "Add Transaction"}
+          </ThemedText>
+        </LinearGradient>
       </Pressable>
     </KeyboardAwareScrollViewCompat>
   );
@@ -270,25 +268,28 @@ const styles = StyleSheet.create({
   amountSection: {
     alignItems: "center",
     marginBottom: Spacing["2xl"],
+    padding: Spacing.xl,
+    borderRadius: BorderRadius.xl,
   },
   label: {
     marginBottom: Spacing.sm,
     textTransform: "uppercase",
     letterSpacing: 1,
+    fontWeight: "600",
   },
   amountRow: {
     flexDirection: "row",
     alignItems: "center",
   },
   dollarSign: {
-    fontSize: 40,
+    fontSize: 36,
     fontWeight: "300",
     marginRight: Spacing.xs,
   },
   amountInput: {
-    fontSize: 48,
+    fontSize: 44,
     fontWeight: "700",
-    minWidth: 150,
+    minWidth: 120,
     textAlign: "center",
   },
   section: {
@@ -304,7 +305,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: Spacing.lg,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.xl,
     borderWidth: 2,
     gap: Spacing.sm,
   },
@@ -321,14 +322,14 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: BorderRadius.md,
+    borderRadius: BorderRadius.lg,
     borderWidth: 2,
     padding: Spacing.xs,
   },
   categoryIcon: {
     width: 36,
     height: 36,
-    borderRadius: 10,
+    borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 4,
@@ -336,22 +337,27 @@ const styles = StyleSheet.create({
   categoryLabel: {
     fontSize: 10,
     textAlign: "center",
+    fontWeight: "500",
   },
   descriptionInput: {
     padding: Spacing.lg,
-    borderRadius: BorderRadius.md,
+    borderRadius: BorderRadius.lg,
     borderWidth: 1,
     minHeight: 80,
     textAlignVertical: "top",
     fontSize: 16,
   },
   saveButton: {
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.full,
-    alignItems: "center",
     marginTop: Spacing.md,
+    borderRadius: BorderRadius.full,
+    overflow: "hidden",
+  },
+  saveGradient: {
+    padding: Spacing.lg,
+    alignItems: "center",
   },
   saveButtonText: {
-    fontWeight: "600",
+    fontWeight: "700",
+    fontSize: 17,
   },
 });

@@ -1,5 +1,6 @@
 import React from "react";
 import { View, StyleSheet } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Shadows, BudgetColors } from "@/constants/theme";
@@ -16,45 +17,47 @@ export function SummaryCard({ income, expenses }: SummaryCardProps) {
   const incomePercentage = total > 0 ? (income / total) * 100 : 50;
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: theme.backgroundDefault },
-        Shadows.card,
-      ]}
+    <LinearGradient
+      colors={[BudgetColors.primaryLight, BudgetColors.primarySoft]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={[styles.container, Shadows.card]}
     >
+      <View style={styles.sparkle} />
+      <View style={styles.sparkle2} />
+      
       <ThemedText
         type="small"
-        style={[styles.label, { color: theme.textSecondary }]}
+        style={[styles.label, { color: BudgetColors.textSecondary }]}
       >
         This Month
       </ThemedText>
       <ThemedText
-        type="h2"
+        type="h1"
         style={[
           styles.balance,
-          { color: balance >= 0 ? theme.success : theme.error },
+          { color: balance >= 0 ? BudgetColors.successDark : BudgetColors.errorDark },
         ]}
       >
         ${Math.abs(balance).toFixed(2)}
       </ThemedText>
       <ThemedText
         type="small"
-        style={[styles.balanceLabel, { color: theme.textSecondary }]}
+        style={[styles.balanceLabel, { color: BudgetColors.textSecondary }]}
       >
         {balance >= 0 ? "You saved" : "Overspent"}
       </ThemedText>
 
       <View style={styles.barContainer}>
         <View
-          style={[styles.barTrack, { backgroundColor: theme.error + "30" }]}
+          style={[styles.barTrack, { backgroundColor: BudgetColors.error + "40" }]}
         >
           <View
             style={[
               styles.barFill,
               {
                 width: `${incomePercentage}%`,
-                backgroundColor: theme.success,
+                backgroundColor: BudgetColors.successDark,
               },
             ]}
           />
@@ -65,35 +68,35 @@ export function SummaryCard({ income, expenses }: SummaryCardProps) {
         <View style={styles.stat}>
           <View style={styles.statRow}>
             <View
-              style={[styles.dot, { backgroundColor: theme.success }]}
+              style={[styles.dot, { backgroundColor: BudgetColors.successDark }]}
             />
             <ThemedText
               type="small"
-              style={{ color: theme.textSecondary }}
+              style={{ color: BudgetColors.textSecondary }}
             >
               Income
             </ThemedText>
           </View>
-          <ThemedText type="body" style={[styles.statValue, { color: theme.success }]}>
+          <ThemedText type="body" style={[styles.statValue, { color: BudgetColors.successDark }]}>
             +${income.toFixed(2)}
           </ThemedText>
         </View>
         <View style={styles.stat}>
           <View style={styles.statRow}>
-            <View style={[styles.dot, { backgroundColor: theme.error }]} />
+            <View style={[styles.dot, { backgroundColor: BudgetColors.errorDark }]} />
             <ThemedText
               type="small"
-              style={{ color: theme.textSecondary }}
+              style={{ color: BudgetColors.textSecondary }}
             >
               Expenses
             </ThemedText>
           </View>
-          <ThemedText type="body" style={[styles.statValue, { color: theme.error }]}>
+          <ThemedText type="body" style={[styles.statValue, { color: BudgetColors.errorDark }]}>
             -${expenses.toFixed(2)}
           </ThemedText>
         </View>
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
@@ -102,6 +105,27 @@ const styles = StyleSheet.create({
     padding: Spacing.xl,
     borderRadius: BorderRadius.xl,
     marginBottom: Spacing.lg,
+    overflow: "hidden",
+  },
+  sparkle: {
+    position: "absolute",
+    top: 20,
+    right: 30,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: "#FFFFFF",
+    opacity: 0.6,
+  },
+  sparkle2: {
+    position: "absolute",
+    top: 40,
+    right: 60,
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
+    backgroundColor: "#FFFFFF",
+    opacity: 0.4,
   },
   label: {
     textAlign: "center",

@@ -19,7 +19,7 @@ import { TransactionItem } from "@/components/TransactionItem";
 import { EmptyState } from "@/components/EmptyState";
 import { FAB } from "@/components/FAB";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius, BudgetColors } from "@/constants/theme";
 import { getTransactions } from "@/lib/storage";
 import { Transaction, getCategoryInfo, CategoryType } from "@/types/budget";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
@@ -121,11 +121,11 @@ export default function OverviewScreen() {
             styles.emptyContainer,
             {
               paddingTop: headerHeight + Spacing.xl,
-              paddingBottom: tabBarHeight + 80,
+              paddingBottom: tabBarHeight + 100,
             },
           ]}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BudgetColors.primary} />
           }
         >
           <EmptyState
@@ -144,12 +144,12 @@ export default function OverviewScreen() {
       <ScrollView
         contentContainerStyle={{
           paddingTop: headerHeight + Spacing.xl,
-          paddingBottom: tabBarHeight + 80,
+          paddingBottom: tabBarHeight + 100,
           paddingHorizontal: Spacing.lg,
         }}
         scrollIndicatorInsets={{ bottom: insets.bottom }}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BudgetColors.primary} />
         }
       >
         <ThemedText
@@ -174,19 +174,19 @@ export default function OverviewScreen() {
                     key={category}
                     style={[
                       styles.categoryCard,
-                      { backgroundColor: info.color + "20" },
+                      { backgroundColor: info.color + "30", borderColor: info.color + "50" },
                     ]}
                   >
                     <View
                       style={[
                         styles.categoryIcon,
-                        { backgroundColor: info.color + "40" },
+                        { backgroundColor: info.color + "60" },
                       ]}
                     >
                       <Feather
                         name={info.icon as any}
-                        size={20}
-                        color={info.color}
+                        size={18}
+                        color="#FFFFFF"
                       />
                     </View>
                     <ThemedText type="small" style={styles.categoryName}>
@@ -206,12 +206,12 @@ export default function OverviewScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <ThemedText type="h4" style={styles.sectionTitle}>
-                Recent Transactions
+                Recent
               </ThemedText>
               <Pressable
                 onPress={() => navigation.navigate("Main", { screen: "TransactionsTab" } as any)}
               >
-                <ThemedText type="link">See All</ThemedText>
+                <ThemedText type="link" style={{ color: BudgetColors.primary }}>See All</ThemedText>
               </Pressable>
             </View>
             {recentTransactions.map((transaction) => (
@@ -237,7 +237,8 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginBottom: Spacing.sm,
     textTransform: "uppercase",
-    letterSpacing: 1,
+    letterSpacing: 1.5,
+    fontWeight: "600",
   },
   section: {
     marginTop: Spacing.lg,
@@ -258,13 +259,14 @@ const styles = StyleSheet.create({
   categoryCard: {
     flex: 1,
     padding: Spacing.md,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.xl,
     alignItems: "center",
+    borderWidth: 1,
   },
   categoryIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: Spacing.xs,
@@ -273,8 +275,9 @@ const styles = StyleSheet.create({
     fontSize: 11,
     textAlign: "center",
     marginBottom: 2,
+    fontWeight: "500",
   },
   categoryAmount: {
-    fontWeight: "600",
+    fontWeight: "700",
   },
 });

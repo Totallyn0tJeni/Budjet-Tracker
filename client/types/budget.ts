@@ -36,19 +36,14 @@ export interface CategoryInfo {
 }
 
 export const CATEGORIES: CategoryInfo[] = [
-  { id: "food", name: "Food & Dining", icon: "coffee", color: "#FFB3BA" },
-  { id: "transport", name: "Transport", icon: "truck", color: "#BAE1FF" },
-  { id: "shopping", name: "Shopping", icon: "shopping-bag", color: "#FFFFBA" },
-  {
-    id: "entertainment",
-    name: "Entertainment",
-    icon: "film",
-    color: "#BAFFC9",
-  },
-  { id: "bills", name: "Bills", icon: "file-text", color: "#FFD6BA" },
-  { id: "health", name: "Health", icon: "heart", color: "#E2BAFF" },
-  { id: "education", name: "Education", icon: "book", color: "#BAF2FF" },
-  { id: "other", name: "Other", icon: "more-horizontal", color: "#D4D4D4" },
+  { id: "food", name: "Food", icon: "coffee", color: "#FFB8D0" },
+  { id: "transport", name: "Transport", icon: "truck", color: "#D4E5FF" },
+  { id: "shopping", name: "Shopping", icon: "shopping-bag", color: "#FFE5B8" },
+  { id: "entertainment", name: "Fun", icon: "film", color: "#D4FFE5" },
+  { id: "bills", name: "Bills", icon: "file-text", color: "#FFD4B8" },
+  { id: "health", name: "Health", icon: "heart", color: "#E5D4FF" },
+  { id: "education", name: "Learning", icon: "book", color: "#D4F5FF" },
+  { id: "other", name: "Other", icon: "more-horizontal", color: "#E8E0E8" },
 ];
 
 export function getCategoryInfo(categoryId: CategoryType): CategoryInfo {
@@ -57,7 +52,7 @@ export function getCategoryInfo(categoryId: CategoryType): CategoryInfo {
       id: "other",
       name: "Other",
       icon: "more-horizontal",
-      color: "#D4D4D4",
+      color: "#E8E0E8",
     }
   );
 }

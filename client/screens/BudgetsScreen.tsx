@@ -11,13 +11,14 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { BudgetCard } from "@/components/BudgetCard";
 import { EmptyState } from "@/components/EmptyState";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BudgetColors } from "@/constants/theme";
+import { Spacing, BorderRadius, BudgetColors } from "@/constants/theme";
 import { getBudgets, getTransactions } from "@/lib/storage";
 import { Budget, Transaction } from "@/types/budget";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
@@ -110,22 +111,26 @@ export default function BudgetsScreen() {
             },
           ]}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BudgetColors.primary} />
           }
         >
           <EmptyState
             image={require("../../assets/images/empty-budgets.png")}
             title="Create your first budget"
-            subtitle="Set spending limits for different categories to stay on track"
+            subtitle="Set spending limits to stay on track"
           />
-          <Pressable
-            style={[styles.addButton, { backgroundColor: BudgetColors.primary }]}
-            onPress={handleAddBudget}
-          >
-            <Feather name="plus" size={20} color="#FFFFFF" />
-            <ThemedText type="body" style={styles.addButtonText}>
-              Add Budget
-            </ThemedText>
+          <Pressable style={styles.addButton} onPress={handleAddBudget}>
+            <LinearGradient
+              colors={[BudgetColors.primary, BudgetColors.accent]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.addButtonGradient}
+            >
+              <Feather name="plus" size={20} color="#FFFFFF" />
+              <ThemedText type="body" style={styles.addButtonText}>
+                Add Budget
+              </ThemedText>
+            </LinearGradient>
           </Pressable>
         </ScrollView>
       </View>
@@ -142,39 +147,42 @@ export default function BudgetsScreen() {
         }}
         scrollIndicatorInsets={{ bottom: insets.bottom }}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={BudgetColors.primary} />
         }
       >
-        <View
-          style={[styles.summaryCard, { backgroundColor: theme.backgroundDefault }]}
+        <LinearGradient
+          colors={[BudgetColors.primaryLight, BudgetColors.primarySoft]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.summaryCard}
         >
           <ThemedText
             type="small"
-            style={[styles.summaryLabel, { color: theme.textSecondary }]}
+            style={[styles.summaryLabel, { color: BudgetColors.textSecondary }]}
           >
-            Total Budget Remaining
+            Budget Remaining
           </ThemedText>
           <ThemedText
-            type="h2"
+            type="h1"
             style={[
               styles.summaryValue,
-              { color: remaining >= 0 ? theme.success : theme.error },
+              { color: remaining >= 0 ? BudgetColors.successDark : BudgetColors.errorDark },
             ]}
           >
             ${Math.abs(remaining).toFixed(2)}
           </ThemedText>
           <ThemedText
             type="small"
-            style={{ color: theme.textSecondary, textAlign: "center" }}
+            style={{ color: BudgetColors.textSecondary, textAlign: "center" }}
           >
             ${totalSpent.toFixed(2)} spent of ${totalBudget.toFixed(2)}
           </ThemedText>
-        </View>
+        </LinearGradient>
 
         <View style={styles.header}>
           <ThemedText type="h4">Your Budgets</ThemedText>
-          <Pressable onPress={handleAddBudget} style={styles.addIconButton}>
-            <Feather name="plus" size={22} color={BudgetColors.primary} />
+          <Pressable onPress={handleAddBudget} style={[styles.addIconButton, { backgroundColor: BudgetColors.primaryLight }]}>
+            <Feather name="plus" size={20} color={BudgetColors.primary} />
           </Pressable>
         </View>
 
@@ -197,7 +205,7 @@ const styles = StyleSheet.create({
   },
   summaryCard: {
     padding: Spacing.xl,
-    borderRadius: 20,
+    borderRadius: BorderRadius.xl,
     marginBottom: Spacing.xl,
     alignItems: "center",
   },
@@ -215,21 +223,24 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   addIconButton: {
-    padding: Spacing.xs,
+    padding: Spacing.sm,
+    borderRadius: BorderRadius.md,
   },
   addButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.xl,
-    borderRadius: 30,
     marginTop: Spacing.lg,
     alignSelf: "center",
+    borderRadius: BorderRadius.full,
+    overflow: "hidden",
+  },
+  addButtonGradient: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.xl,
   },
   addButtonText: {
     color: "#FFFFFF",
-    fontWeight: "600",
+    fontWeight: "700",
     marginLeft: Spacing.sm,
   },
 });

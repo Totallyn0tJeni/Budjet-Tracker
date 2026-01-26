@@ -9,6 +9,7 @@ import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 
@@ -85,14 +86,13 @@ export default function AddBudgetScreen() {
       >
         <View style={styles.emptyContainer}>
           <ThemedText type="h4" style={styles.emptyTitle}>
-            All categories have budgets
+            All set!
           </ThemedText>
           <ThemedText
             type="body"
             style={[styles.emptySubtitle, { color: theme.textSecondary }]}
           >
-            You've set budgets for all available categories. Edit existing budgets
-            to adjust limits.
+            You've created budgets for all categories. Edit existing ones to adjust limits.
           </ThemedText>
         </View>
       </View>
@@ -124,9 +124,9 @@ export default function AddBudgetScreen() {
                 {
                   backgroundColor:
                     category === cat.id
-                      ? cat.color + "40"
+                      ? cat.color + "50"
                       : theme.backgroundDefault,
-                  borderColor: category === cat.id ? cat.color : theme.border,
+                  borderColor: category === cat.id ? cat.color : BudgetColors.border,
                 },
               ]}
               onPress={() => {
@@ -137,10 +137,10 @@ export default function AddBudgetScreen() {
               <View
                 style={[
                   styles.categoryIcon,
-                  { backgroundColor: cat.color + "60" },
+                  { backgroundColor: cat.color + "70" },
                 ]}
               >
-                <Feather name={cat.icon as any} size={20} color={cat.color} />
+                <Feather name={cat.icon as any} size={22} color="#FFFFFF" />
               </View>
               <ThemedText type="small" style={styles.categoryLabel} numberOfLines={1}>
                 {cat.name}
@@ -160,10 +160,10 @@ export default function AddBudgetScreen() {
         <View
           style={[
             styles.inputContainer,
-            { backgroundColor: theme.backgroundDefault, borderColor: theme.border },
+            { backgroundColor: BudgetColors.primarySoft, borderColor: BudgetColors.border },
           ]}
         >
-          <ThemedText type="h4" style={styles.dollarSign}>
+          <ThemedText type="h3" style={[styles.dollarSign, { color: BudgetColors.primary }]}>
             $
           </ThemedText>
           <TextInput
@@ -178,27 +178,26 @@ export default function AddBudgetScreen() {
       </View>
 
       <Pressable
-        style={[
-          styles.saveButton,
-          {
-            backgroundColor: isValid
-              ? BudgetColors.primary
-              : theme.backgroundSecondary,
-            opacity: saving ? 0.7 : 1,
-          },
-        ]}
+        style={[styles.saveButton, { opacity: saving ? 0.7 : 1 }]}
         onPress={handleSave}
         disabled={!isValid || saving}
       >
-        <ThemedText
-          type="body"
-          style={[
-            styles.saveButtonText,
-            { color: isValid ? "#FFFFFF" : theme.textSecondary },
-          ]}
+        <LinearGradient
+          colors={isValid ? [BudgetColors.primary, BudgetColors.accent] : [BudgetColors.border, BudgetColors.border]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.saveGradient}
         >
-          {saving ? "Saving..." : "Create Budget"}
-        </ThemedText>
+          <ThemedText
+            type="body"
+            style={[
+              styles.saveButtonText,
+              { color: isValid ? "#FFFFFF" : theme.textSecondary },
+            ]}
+          >
+            {saving ? "Saving..." : "Create Budget"}
+          </ThemedText>
+        </LinearGradient>
       </Pressable>
     </KeyboardAwareScrollViewCompat>
   );
@@ -228,6 +227,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
     textTransform: "uppercase",
     letterSpacing: 1,
+    fontWeight: "600",
   },
   categoriesGrid: {
     flexDirection: "row",
@@ -239,46 +239,49 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.xl,
     borderWidth: 2,
     padding: Spacing.sm,
   },
   categoryIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: Spacing.xs,
   },
   categoryLabel: {
-    fontSize: 11,
+    fontSize: 12,
     textAlign: "center",
-    fontWeight: "500",
+    fontWeight: "600",
   },
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.lg,
+    padding: Spacing.xl,
+    borderRadius: BorderRadius.xl,
     borderWidth: 1,
   },
   dollarSign: {
     marginRight: Spacing.sm,
-    opacity: 0.5,
   },
   limitInput: {
     flex: 1,
-    fontSize: 24,
-    fontWeight: "600",
+    fontSize: 28,
+    fontWeight: "700",
   },
   saveButton: {
-    padding: Spacing.lg,
-    borderRadius: BorderRadius.full,
-    alignItems: "center",
     marginTop: Spacing.md,
+    borderRadius: BorderRadius.full,
+    overflow: "hidden",
+  },
+  saveGradient: {
+    padding: Spacing.lg,
+    alignItems: "center",
   },
   saveButtonText: {
-    fontWeight: "600",
+    fontWeight: "700",
+    fontSize: 17,
   },
 });

@@ -9,7 +9,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { Transaction, getCategoryInfo } from "@/types/budget";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius } from "@/constants/theme";
+import { Spacing, BorderRadius, BudgetColors } from "@/constants/theme";
 
 interface TransactionItemProps {
   transaction: Transaction;
@@ -44,7 +44,7 @@ export function TransactionItem({
       : `-$${transaction.amount.toFixed(2)}`;
 
   const amountColor =
-    transaction.type === "income" ? theme.success : theme.error;
+    transaction.type === "income" ? BudgetColors.successDark : BudgetColors.errorDark;
 
   return (
     <AnimatedPressable
@@ -53,11 +53,11 @@ export function TransactionItem({
       onPressOut={handlePressOut}
       style={[
         styles.container,
-        { backgroundColor: theme.backgroundDefault },
+        { backgroundColor: theme.backgroundDefault, borderColor: BudgetColors.border },
         animatedStyle,
       ]}
     >
-      <CategoryIcon category={transaction.category} size={44} />
+      <CategoryIcon category={transaction.category} size={46} />
       <View style={styles.content}>
         <ThemedText type="body" style={styles.description} numberOfLines={1}>
           {transaction.description || categoryInfo.name}
@@ -81,8 +81,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     padding: Spacing.lg,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.xl,
     marginBottom: Spacing.sm,
+    borderWidth: 1,
   },
   content: {
     flex: 1,
@@ -95,6 +96,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   amount: {
-    fontWeight: "600",
+    fontWeight: "700",
+    fontSize: 17,
   },
 });

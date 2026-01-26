@@ -9,7 +9,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { Budget, getCategoryInfo } from "@/types/budget";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows, BudgetColors } from "@/constants/theme";
 
 interface BudgetCardProps {
   budget: Budget;
@@ -39,7 +39,7 @@ export function BudgetCard({ budget, onPress }: BudgetCardProps) {
     scale.value = withSpring(1, { damping: 15, stiffness: 150 });
   };
 
-  const progressColor = isOverBudget ? theme.error : categoryInfo.color;
+  const progressColor = isOverBudget ? BudgetColors.errorDark : categoryInfo.color;
 
   return (
     <AnimatedPressable
@@ -48,7 +48,7 @@ export function BudgetCard({ budget, onPress }: BudgetCardProps) {
       onPressOut={handlePressOut}
       style={[
         styles.container,
-        { backgroundColor: theme.backgroundDefault },
+        { backgroundColor: theme.backgroundDefault, borderColor: BudgetColors.border },
         Shadows.card,
         animatedStyle,
       ]}
@@ -69,7 +69,7 @@ export function BudgetCard({ budget, onPress }: BudgetCardProps) {
         <View
           style={[
             styles.percentageBadge,
-            { backgroundColor: progressColor + "20" },
+            { backgroundColor: progressColor + "30" },
           ]}
         >
           <ThemedText
@@ -82,7 +82,7 @@ export function BudgetCard({ budget, onPress }: BudgetCardProps) {
       </View>
 
       <View
-        style={[styles.progressTrack, { backgroundColor: theme.border }]}
+        style={[styles.progressTrack, { backgroundColor: BudgetColors.border }]}
       >
         <View
           style={[
@@ -98,7 +98,7 @@ export function BudgetCard({ budget, onPress }: BudgetCardProps) {
       {isOverBudget ? (
         <ThemedText
           type="small"
-          style={[styles.warning, { color: theme.error }]}
+          style={[styles.warning, { color: BudgetColors.errorDark }]}
         >
           Over budget by ${(budget.spent - budget.limit).toFixed(2)}
         </ThemedText>
@@ -110,8 +110,9 @@ export function BudgetCard({ budget, onPress }: BudgetCardProps) {
 const styles = StyleSheet.create({
   container: {
     padding: Spacing.lg,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.xl,
     marginBottom: Spacing.md,
+    borderWidth: 1,
   },
   header: {
     flexDirection: "row",
@@ -129,24 +130,24 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   percentageBadge: {
-    paddingHorizontal: Spacing.sm,
+    paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs,
-    borderRadius: BorderRadius.sm,
+    borderRadius: BorderRadius.lg,
   },
   percentage: {
-    fontWeight: "600",
+    fontWeight: "700",
   },
   progressTrack: {
-    height: 8,
-    borderRadius: 4,
+    height: 10,
+    borderRadius: 5,
     overflow: "hidden",
   },
   progressFill: {
     height: "100%",
-    borderRadius: 4,
+    borderRadius: 5,
   },
   warning: {
     marginTop: Spacing.sm,
-    fontWeight: "500",
+    fontWeight: "600",
   },
 });
