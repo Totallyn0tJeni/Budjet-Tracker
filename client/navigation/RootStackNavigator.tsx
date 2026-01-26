@@ -1,12 +1,14 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import MainTabNavigator from "@/navigation/MainTabNavigator";
-import ModalScreen from "@/screens/ModalScreen";
+import AddTransactionScreen from "@/screens/AddTransactionScreen";
+import AddBudgetScreen from "@/screens/AddBudgetScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
   Main: undefined;
-  Modal: undefined;
+  AddTransaction: undefined;
+  AddBudget: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -22,11 +24,19 @@ export default function RootStackNavigator() {
         options={{ headerShown: false }}
       />
       <Stack.Screen
-        name="Modal"
-        component={ModalScreen}
+        name="AddTransaction"
+        component={AddTransactionScreen}
         options={{
           presentation: "modal",
-          headerTitle: "Modal",
+          headerTitle: "Add Transaction",
+        }}
+      />
+      <Stack.Screen
+        name="AddBudget"
+        component={AddBudgetScreen}
+        options={{
+          presentation: "modal",
+          headerTitle: "New Budget",
         }}
       />
     </Stack.Navigator>

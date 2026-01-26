@@ -3,12 +3,17 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Platform, StyleSheet } from "react-native";
-import HomeStackNavigator from "@/navigation/HomeStackNavigator";
+import OverviewStackNavigator from "@/navigation/OverviewStackNavigator";
+import TransactionsStackNavigator from "@/navigation/TransactionsStackNavigator";
+import BudgetsStackNavigator from "@/navigation/BudgetsStackNavigator";
 import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
 import { useTheme } from "@/hooks/useTheme";
+import { BudgetColors } from "@/constants/theme";
 
 export type MainTabParamList = {
-  HomeTab: undefined;
+  OverviewTab: undefined;
+  TransactionsTab: undefined;
+  BudgetsTab: undefined;
   ProfileTab: undefined;
 };
 
@@ -19,9 +24,9 @@ export default function MainTabNavigator() {
 
   return (
     <Tab.Navigator
-      initialRouteName="HomeTab"
+      initialRouteName="OverviewTab"
       screenOptions={{
-        tabBarActiveTintColor: theme.tabIconSelected,
+        tabBarActiveTintColor: BudgetColors.primary,
         tabBarInactiveTintColor: theme.tabIconDefault,
         tabBarStyle: {
           position: "absolute",
@@ -44,12 +49,32 @@ export default function MainTabNavigator() {
       }}
     >
       <Tab.Screen
-        name="HomeTab"
-        component={HomeStackNavigator}
+        name="OverviewTab"
+        component={OverviewStackNavigator}
         options={{
-          title: "Home",
+          title: "Overview",
           tabBarIcon: ({ color, size }) => (
-            <Feather name="home" size={size} color={color} />
+            <Feather name="pie-chart" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="TransactionsTab"
+        component={TransactionsStackNavigator}
+        options={{
+          title: "Transactions",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="list" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="BudgetsTab"
+        component={BudgetsStackNavigator}
+        options={{
+          title: "Budgets",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="target" size={size} color={color} />
           ),
         }}
       />

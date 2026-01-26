@@ -1,0 +1,280 @@
+import React, { useCallback, useState } from "react";
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  RefreshControl,
+  Pressable,
+} from "react-native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { useHeaderHeight } from "@react-navigation/elements";
+import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Feather } from "@expo/vector-icons";
+
+import { ThemedText } from "@/components/ThemedText";
+import { SummaryCard } from "@/components/SummaryCard";
+import { TransactionItem } from "@/components/TransactionItem";
+import { EmptyState } from "@/components/EmptyState";
+import { FAB } from "@/components/FAB";
+import { useTheme } from "@/hooks/useTheme";
+import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { getTransactions } from "@/lib/storage";
+import { Transaction, getCategoryInfo, CategoryType } from "@/types/budget";
+import { RootStackParamList } from "@/navigation/RootStackNavigator";
+
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
+
+export default function OverviewScreen() {
+  const navigation = useNavigation<NavigationProp>();
+  const { theme } = useTheme();
+  const headerHeight = useHeaderHeight();
+  const tabBarHeight = useBottomTabBarHeight();
+  const insets = useSafeAreaInsets();
+
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  const loadData = useCallback(async () => {
+    try {
+      const data = await getTransactions();
+      setTransactions(data);
+    } catch (error) {
+      console.error("Error loading transactions:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadData();
+    }, [loadData]),
+  );
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await loadData();
+    setRefreshing(false);
+  };
+
+  const currentMonth = new Date().toLocaleString("default", {
+    month: "long",
+    year: "numeric",
+  });
+
+  const thisMonthTransactions = transactions.filter((t) => {
+    const transactionDate = new Date(t.date);
+    const now = new Date();
+    return (
+      transactionDate.getMonth() === now.getMonth() &&
+      transactionDate.getFullYear() === now.getFullYear()
+    );
+  });
+
+  const income = thisMonthTransactions
+    .filter((t) => t.type === "income")
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const expenses = thisMonthTransactions
+    .filter((t) => t.type === "expense")
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const recentTransactions = thisMonthTransactions.slice(0, 5);
+
+  const categoryTotals = thisMonthTransactions
+    .filter((t) => t.type === "expense")
+    .reduce(
+      (acc, t) => {
+        acc[t.category] = (acc[t.category] || 0) + t.amount;
+        return acc;
+      },
+      {} as Record<string, number>,
+    );
+
+  const topCategories = Object.entries(categoryTotals)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 3);
+
+  const handleAddTransaction = () => {
+    navigation.navigate("AddTransaction");
+  };
+
+  if (loading) {
+    return (
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: theme.backgroundRoot, paddingTop: headerHeight },
+        ]}
+      />
+    );
+  }
+
+  if (transactions.length === 0) {
+    return (
+      <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
+        <ScrollView
+          contentContainerStyle={[
+            styles.emptyContainer,
+            {
+              paddingTop: headerHeight + Spacing.xl,
+              paddingBottom: tabBarHeight + 80,
+            },
+          ]}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }
+        >
+          <EmptyState
+            image={require("../../assets/images/empty-overview.png")}
+            title="Start tracking!"
+            subtitle="Add your first transaction to see your budget overview"
+          />
+        </ScrollView>
+        <FAB onPress={handleAddTransaction} />
+      </View>
+    );
+  }
+
+  return (
+    <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
+      <ScrollView
+        contentContainerStyle={{
+          paddingTop: headerHeight + Spacing.xl,
+          paddingBottom: tabBarHeight + 80,
+          paddingHorizontal: Spacing.lg,
+        }}
+        scrollIndicatorInsets={{ bottom: insets.bottom }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
+        <ThemedText
+          type="small"
+          style={[styles.monthLabel, { color: theme.textSecondary }]}
+        >
+          {currentMonth}
+        </ThemedText>
+
+        <SummaryCard income={income} expenses={expenses} />
+
+        {topCategories.length > 0 ? (
+          <View style={styles.section}>
+            <ThemedText type="h4" style={styles.sectionTitle}>
+              Top Categories
+            </ThemedText>
+            <View style={styles.categoriesRow}>
+              {topCategories.map(([category, amount]) => {
+                const info = getCategoryInfo(category as CategoryType);
+                return (
+                  <View
+                    key={category}
+                    style={[
+                      styles.categoryCard,
+                      { backgroundColor: info.color + "20" },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.categoryIcon,
+                        { backgroundColor: info.color + "40" },
+                      ]}
+                    >
+                      <Feather
+                        name={info.icon as any}
+                        size={20}
+                        color={info.color}
+                      />
+                    </View>
+                    <ThemedText type="small" style={styles.categoryName}>
+                      {info.name}
+                    </ThemedText>
+                    <ThemedText type="body" style={styles.categoryAmount}>
+                      ${amount.toFixed(0)}
+                    </ThemedText>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
+
+        {recentTransactions.length > 0 ? (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <ThemedText type="h4" style={styles.sectionTitle}>
+                Recent Transactions
+              </ThemedText>
+              <Pressable
+                onPress={() => navigation.navigate("Main", { screen: "TransactionsTab" } as any)}
+              >
+                <ThemedText type="link">See All</ThemedText>
+              </Pressable>
+            </View>
+            {recentTransactions.map((transaction) => (
+              <TransactionItem key={transaction.id} transaction={transaction} />
+            ))}
+          </View>
+        ) : null}
+      </ScrollView>
+      <FAB onPress={handleAddTransaction} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  emptyContainer: {
+    flexGrow: 1,
+    justifyContent: "center",
+  },
+  monthLabel: {
+    textAlign: "center",
+    marginBottom: Spacing.sm,
+    textTransform: "uppercase",
+    letterSpacing: 1,
+  },
+  section: {
+    marginTop: Spacing.lg,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: Spacing.md,
+  },
+  sectionTitle: {
+    marginBottom: Spacing.md,
+  },
+  categoriesRow: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+  },
+  categoryCard: {
+    flex: 1,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    alignItems: "center",
+  },
+  categoryIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: Spacing.xs,
+  },
+  categoryName: {
+    fontSize: 11,
+    textAlign: "center",
+    marginBottom: 2,
+  },
+  categoryAmount: {
+    fontWeight: "600",
+  },
+});

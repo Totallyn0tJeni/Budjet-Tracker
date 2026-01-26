@@ -1,0 +1,100 @@
+import React from "react";
+import { View, StyleSheet, Pressable } from "react-native";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
+import { ThemedText } from "@/components/ThemedText";
+import { CategoryIcon } from "@/components/CategoryIcon";
+import { Transaction, getCategoryInfo } from "@/types/budget";
+import { useTheme } from "@/hooks/useTheme";
+import { Spacing, BorderRadius } from "@/constants/theme";
+
+interface TransactionItemProps {
+  transaction: Transaction;
+  onPress?: () => void;
+}
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+export function TransactionItem({
+  transaction,
+  onPress,
+}: TransactionItemProps) {
+  const { theme } = useTheme();
+  const scale = useSharedValue(1);
+  const categoryInfo = getCategoryInfo(transaction.category);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  const handlePressIn = () => {
+    scale.value = withSpring(0.97, { damping: 15, stiffness: 150 });
+  };
+
+  const handlePressOut = () => {
+    scale.value = withSpring(1, { damping: 15, stiffness: 150 });
+  };
+
+  const formattedAmount =
+    transaction.type === "income"
+      ? `+$${transaction.amount.toFixed(2)}`
+      : `-$${transaction.amount.toFixed(2)}`;
+
+  const amountColor =
+    transaction.type === "income" ? theme.success : theme.error;
+
+  return (
+    <AnimatedPressable
+      onPress={onPress}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      style={[
+        styles.container,
+        { backgroundColor: theme.backgroundDefault },
+        animatedStyle,
+      ]}
+    >
+      <CategoryIcon category={transaction.category} size={44} />
+      <View style={styles.content}>
+        <ThemedText type="body" style={styles.description} numberOfLines={1}>
+          {transaction.description || categoryInfo.name}
+        </ThemedText>
+        <ThemedText
+          type="small"
+          style={[styles.category, { color: theme.textSecondary }]}
+        >
+          {categoryInfo.name}
+        </ThemedText>
+      </View>
+      <ThemedText type="body" style={[styles.amount, { color: amountColor }]}>
+        {formattedAmount}
+      </ThemedText>
+    </AnimatedPressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.lg,
+    marginBottom: Spacing.sm,
+  },
+  content: {
+    flex: 1,
+    marginLeft: Spacing.md,
+  },
+  description: {
+    fontWeight: "500",
+  },
+  category: {
+    marginTop: 2,
+  },
+  amount: {
+    fontWeight: "600",
+  },
+});
