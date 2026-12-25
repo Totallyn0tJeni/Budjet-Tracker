@@ -59,20 +59,30 @@ export function MonthlyChart({ months }: MonthlyChartProps) {
     >
       <View style={styles.legend}>
         <View style={styles.legendItem}>
-          <View style={[styles.dot, { backgroundColor: BudgetColors.successDark }]} />
-          <ThemedText type="caption" style={{ color: theme.textSecondary }}>
+          <View
+            style={[styles.dot, { backgroundColor: BudgetColors.successDark }]}
+          />
+          <ThemedText
+            type="small"
+            style={[styles.caption, { color: theme.textSecondary }]}
+          >
             Income
           </ThemedText>
         </View>
         <View style={styles.legendItem}>
-          <View style={[styles.dot, { backgroundColor: BudgetColors.errorDark }]} />
-          <ThemedText type="caption" style={{ color: theme.textSecondary }}>
+          <View
+            style={[styles.dot, { backgroundColor: BudgetColors.errorDark }]}
+          />
+          <ThemedText
+            type="small"
+            style={[styles.caption, { color: theme.textSecondary }]}
+          >
             Spending
           </ThemedText>
         </View>
         <ThemedText
-          type="caption"
-          style={[styles.scale, { color: theme.textSecondary }]}
+          type="small"
+          style={[styles.caption, styles.scale, { color: theme.textSecondary }]}
         >
           Top line {shortMoney(top)}
         </ThemedText>
@@ -131,12 +141,15 @@ export function MonthlyChart({ months }: MonthlyChartProps) {
         {months.map((month, index) => (
           <ThemedText
             key={month.key}
-            type="caption"
+            type="small"
             style={[
+              styles.caption,
               styles.monthLabel,
               {
                 color:
-                  index === selected ? BudgetColors.primary : theme.textSecondary,
+                  index === selected
+                    ? BudgetColors.primary
+                    : theme.textSecondary,
                 fontWeight: index === selected ? "700" : "400",
               },
             ]}
@@ -155,7 +168,10 @@ export function MonthlyChart({ months }: MonthlyChartProps) {
             <ThemedText type="small" style={{ color: theme.textSecondary }}>
               Income
             </ThemedText>
-            <ThemedText type="small" style={{ color: BudgetColors.successDark, fontWeight: "600" }}>
+            <ThemedText
+              type="small"
+              style={{ color: BudgetColors.successDark, fontWeight: "600" }}
+            >
               {money(current.income)}
             </ThemedText>
           </View>
@@ -163,7 +179,10 @@ export function MonthlyChart({ months }: MonthlyChartProps) {
             <ThemedText type="small" style={{ color: theme.textSecondary }}>
               Spending
             </ThemedText>
-            <ThemedText type="small" style={{ color: BudgetColors.errorDark, fontWeight: "600" }}>
+            <ThemedText
+              type="small"
+              style={{ color: BudgetColors.errorDark, fontWeight: "600" }}
+            >
               {money(current.expenses)}
             </ThemedText>
           </View>
@@ -202,6 +221,10 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
+  },
+  caption: {
+    fontSize: 12,
+    lineHeight: 16,
   },
   scale: {
     marginLeft: "auto",

@@ -4,6 +4,17 @@ A friendly phone app for keeping track of spending and income, with soft pastel 
 
 Everything is saved on the device. There is no account to make and nothing is sent to a server.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/overview.png" alt="Overview with this month's savings and the six-month chart" width="200">
+  <img src="docs/screenshots/transactions.png" alt="Transactions grouped by day, with the import button at the top" width="200">
+  <img src="docs/screenshots/import.png" alt="The Import from Your Bank screen" width="200">
+  <img src="docs/screenshots/import-preview.png" alt="A preview of five transactions read from a bank file, with guessed categories" width="200">
+</p>
+
+The screenshots use made-up sample transactions.
+
 ## What it does
 
 - **Overview:** this month's income, spending and savings at a glance, your top three spending categories and your most recent transactions.
@@ -55,14 +66,14 @@ This runs the checks for the bank file reader and the monthly totals in `scripts
 
 ## How it's built
 
-| Part | What it uses |
-| --- | --- |
-| App | React Native 0.81 with Expo 54 and TypeScript |
-| Screens and tabs | React Navigation (bottom tabs, with pop-up screens for adding and importing) |
-| Saving data | AsyncStorage, which keeps everything on the device |
-| Chart | Built from plain React Native views, so it needs no chart library |
-| Picking files | Expo Document Picker and Expo File System |
-| Look and feel | Nunito font, Expo Linear Gradient, Reanimated animations and Expo Haptics for small vibrations |
+| Part             | What it uses                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| App              | React Native 0.81 with Expo 54 and TypeScript                                                  |
+| Screens and tabs | React Navigation (bottom tabs, with pop-up screens for adding and importing)                   |
+| Saving data      | AsyncStorage, which keeps everything on the device                                             |
+| Chart            | Built from plain React Native views, so it needs no chart library                              |
+| Picking files    | Expo Document Picker and Expo File System                                                      |
+| Look and feel    | Nunito font, Expo Linear Gradient, Reanimated animations and Expo Haptics for small vibrations |
 
 The `server` and `shared` folders hold an Express server and a database outline that came with the Replit starter. The app doesn't use them yet.
 

@@ -153,7 +153,9 @@ export default function ImportTransactionsScreen() {
     setBusy(true);
     try {
       const now = new Date().toISOString();
-      await saveTransactions(prepared.fresh.map((row) => toTransaction(row, now)));
+      await saveTransactions(
+        prepared.fresh.map((row) => toTransaction(row, now)),
+      );
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       navigation.goBack();
     } catch (e) {
@@ -180,17 +182,19 @@ export default function ImportTransactionsScreen() {
         paddingHorizontal: Spacing.lg,
       }}
     >
-      <View style={[styles.intro, { backgroundColor: BudgetColors.primarySoft }]}>
+      <View
+        style={[styles.intro, { backgroundColor: BudgetColors.primarySoft }]}
+      >
         <Feather name="file-text" size={28} color={BudgetColors.primary} />
         <ThemedText type="body" style={styles.introText}>
-          Download your transactions from your bank's website as a spreadsheet
+          Download your transactions from your bank’s website as a spreadsheet
           file (.csv), then choose it here.
         </ThemedText>
         <ThemedText
           type="small"
           style={[styles.introHint, { color: BudgetColors.textSecondary }]}
         >
-          Nothing is sent anywhere. The file is read on this phone, and
+          Nothing is sent anywhere. The file is read on this device, and
           anything you have already imported is skipped.
         </ThemedText>
       </View>
@@ -219,7 +223,10 @@ export default function ImportTransactionsScreen() {
         onPress={() => setShowPaste(!showPaste)}
         accessibilityRole="button"
       >
-        <ThemedText type="small" style={{ color: BudgetColors.primary, fontWeight: "600" }}>
+        <ThemedText
+          type="small"
+          style={{ color: BudgetColors.primary, fontWeight: "600" }}
+        >
           {showPaste ? "Hide the text box" : "Or paste the file's text instead"}
         </ThemedText>
       </Pressable>
@@ -246,13 +253,19 @@ export default function ImportTransactionsScreen() {
           <Pressable
             style={[
               styles.secondaryButton,
-              { borderColor: BudgetColors.primary, opacity: pasted.trim() ? 1 : 0.5 },
+              {
+                borderColor: BudgetColors.primary,
+                opacity: pasted.trim() ? 1 : 0.5,
+              },
             ]}
             onPress={handleReadPasted}
             disabled={!pasted.trim() || busy}
             accessibilityRole="button"
           >
-            <ThemedText type="body" style={{ color: BudgetColors.primary, fontWeight: "600" }}>
+            <ThemedText
+              type="body"
+              style={{ color: BudgetColors.primary, fontWeight: "600" }}
+            >
               Read Pasted Text
             </ThemedText>
           </Pressable>
@@ -260,8 +273,17 @@ export default function ImportTransactionsScreen() {
       ) : null}
 
       {error ? (
-        <View style={[styles.message, { backgroundColor: BudgetColors.error + "30" }]}>
-          <Feather name="alert-circle" size={18} color={BudgetColors.errorDark} />
+        <View
+          style={[
+            styles.message,
+            { backgroundColor: BudgetColors.error + "30" },
+          ]}
+        >
+          <Feather
+            name="alert-circle"
+            size={18}
+            color={BudgetColors.errorDark}
+          />
           <ThemedText type="small" style={styles.messageText}>
             {error}
           </ThemedText>
@@ -273,7 +295,10 @@ export default function ImportTransactionsScreen() {
           <View
             style={[
               styles.summary,
-              { backgroundColor: theme.backgroundDefault, borderColor: BudgetColors.border },
+              {
+                backgroundColor: theme.backgroundDefault,
+                borderColor: BudgetColors.border,
+              },
             ]}
           >
             <ThemedText type="small" style={{ color: theme.textSecondary }}>
@@ -299,8 +324,8 @@ export default function ImportTransactionsScreen() {
             {prepared.result.skippedLines > 0 ? (
               <ThemedText type="small" style={{ color: theme.textSecondary }}>
                 {prepared.result.skippedLines} line
-                {prepared.result.skippedLines === 1 ? " had" : "s had"} no date or
-                amount, such as totals, and will be left out.
+                {prepared.result.skippedLines === 1 ? " had" : "s had"} no date
+                or amount, such as totals, and will be left out.
               </ThemedText>
             ) : null}
             <ThemedText
@@ -316,7 +341,10 @@ export default function ImportTransactionsScreen() {
               onPress={handleFlip}
               accessibilityRole="button"
             >
-              <ThemedText type="small" style={{ color: BudgetColors.primary, fontWeight: "600" }}>
+              <ThemedText
+                type="small"
+                style={{ color: BudgetColors.primary, fontWeight: "600" }}
+              >
                 {prepared.flipped
                   ? "Swap them back"
                   : "Spending showing as income? Swap them"}
@@ -327,7 +355,11 @@ export default function ImportTransactionsScreen() {
           {fresh.slice(0, PREVIEW_COUNT).map((row, index) => (
             <TransactionItem
               key={`${row.date}-${index}`}
-              transaction={{ ...row, id: `preview-${index}`, createdAt: previewNow }}
+              transaction={{
+                ...row,
+                id: `preview-${index}`,
+                createdAt: previewNow,
+              }}
             />
           ))}
           {fresh.length > PREVIEW_COUNT ? (
@@ -420,7 +452,11 @@ const styles = StyleSheet.create({
     minHeight: 140,
     textAlignVertical: "top",
     fontSize: 14,
-    fontFamily: Platform.select({ ios: "Menlo", android: "monospace", default: "monospace" }),
+    fontFamily: Platform.select({
+      ios: "Menlo",
+      android: "monospace",
+      default: "monospace",
+    }),
   },
   secondaryButton: {
     marginTop: Spacing.md,

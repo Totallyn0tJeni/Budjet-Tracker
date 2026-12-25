@@ -40,7 +40,10 @@ export class ImportError extends Error {}
 // ---------------------------------------------------------------------------
 
 function detectDelimiter(text: string): string {
-  const firstLines = text.split(/\r?\n/).filter((l) => l.trim()).slice(0, 10);
+  const firstLines = text
+    .split(/\r?\n/)
+    .filter((l) => l.trim())
+    .slice(0, 10);
   const candidates = [",", ";", "\t"];
   let best = ",";
   let bestCount = 0;
@@ -151,8 +154,18 @@ export function parseAmount(raw: string): number | null {
 }
 
 const MONTHS: Record<string, number> = {
-  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
-  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
 };
 
 type DateOrder = "monthFirst" | "dayFirst";
@@ -163,7 +176,11 @@ interface DateParts {
   day: number;
 }
 
-function validParts(year: number, month: number, day: number): DateParts | null {
+function validParts(
+  year: number,
+  month: number,
+  day: number,
+): DateParts | null {
   if (year < 100) year += 2000;
   if (month < 1 || month > 12 || day < 1 || day > 31) return null;
   const d = new Date(year, month - 1, day);
@@ -172,7 +189,10 @@ function validParts(year: number, month: number, day: number): DateParts | null 
 }
 
 /** Reads the common date styles banks use. */
-export function parseDate(raw: string, order: DateOrder = "monthFirst"): DateParts | null {
+export function parseDate(
+  raw: string,
+  order: DateOrder = "monthFirst",
+): DateParts | null {
   if (!raw) return null;
   const s = raw.trim();
   let m: RegExpMatchArray | null;
@@ -226,13 +246,162 @@ function toIsoNoon(parts: DateParts): string {
 // ---------------------------------------------------------------------------
 
 const CATEGORY_WORDS: [CategoryType, string[]][] = [
-  ["health", ["pharma", "shoppers drug", "rexall", "dental", "dentist", "clinic", "optical", "physio", "medical"]],
-  ["education", ["mcmaster", "university", "college", "tuition", "bookstore", "textbook", "coursera", "udemy", "school"]],
-  ["bills", ["rogers", "bell canada", "telus", "fido", "koodo", "freedom mobile", "virgin plus", "hydro", "alectra", "enbridge", "insurance", "rent", "utility", "internet", "phone bill"]],
-  ["entertainment", ["netflix", "spotify", "disney", "crave", "cineplex", "steam", "playstation", "xbox", "nintendo", "apple music", "youtube", "prime video", "twitch", "ticketmaster", "concert", "cinema"]],
-  ["transport", ["presto", "go transit", "metrolinx", "ttc", "brampton transit", "miway", "uber trip", "uber *trip", "lyft", "taxi", "esso", "petro", "shell", "pioneer", "ultramar", "gas station", "parking", "via rail", "air canada", "westjet"]],
-  ["food", ["tim hortons", "starbucks", "mcdonald", "subway", "a&w", "wendy", "burger", "pizza", "domino", "kfc", "popeyes", "chipotle", "restaurant", "cafe", "coffee", "uber eats", "ubereats", "doordash", "skipthedishes", "skip the dishes", "grocery", "loblaw", "no frills", "nofrills", "metro", "sobeys", "freshco", "food basics", "fortinos", "farm boy", "t&t", "longo", "bakery", "sweets"]],
-  ["shopping", ["amazon", "walmart", "costco", "winners", "marshalls", "homesense", "canadian tire", "best buy", "ikea", "dollarama", "sephora", "h&m", "zara", "uniqlo", "indigo", "apple store", "store", "shop"]],
+  [
+    "health",
+    [
+      "pharma",
+      "shoppers drug",
+      "rexall",
+      "dental",
+      "dentist",
+      "clinic",
+      "optical",
+      "physio",
+      "medical",
+    ],
+  ],
+  [
+    "education",
+    [
+      "mcmaster",
+      "university",
+      "college",
+      "tuition",
+      "bookstore",
+      "textbook",
+      "coursera",
+      "udemy",
+      "school",
+    ],
+  ],
+  [
+    "bills",
+    [
+      "rogers",
+      "bell canada",
+      "telus",
+      "fido",
+      "koodo",
+      "freedom mobile",
+      "virgin plus",
+      "hydro",
+      "alectra",
+      "enbridge",
+      "insurance",
+      "rent",
+      "utility",
+      "internet",
+      "phone bill",
+    ],
+  ],
+  [
+    "entertainment",
+    [
+      "netflix",
+      "spotify",
+      "disney",
+      "crave",
+      "cineplex",
+      "steam",
+      "playstation",
+      "xbox",
+      "nintendo",
+      "apple music",
+      "youtube",
+      "prime video",
+      "twitch",
+      "ticketmaster",
+      "concert",
+      "cinema",
+    ],
+  ],
+  [
+    "transport",
+    [
+      "presto",
+      "go transit",
+      "metrolinx",
+      "ttc",
+      "brampton transit",
+      "miway",
+      "uber trip",
+      "uber *trip",
+      "lyft",
+      "taxi",
+      "esso",
+      "petro",
+      "shell",
+      "pioneer",
+      "ultramar",
+      "gas station",
+      "parking",
+      "via rail",
+      "air canada",
+      "westjet",
+    ],
+  ],
+  [
+    "food",
+    [
+      "tim hortons",
+      "starbucks",
+      "mcdonald",
+      "subway",
+      "a&w",
+      "wendy",
+      "burger",
+      "pizza",
+      "domino",
+      "kfc",
+      "popeyes",
+      "chipotle",
+      "restaurant",
+      "cafe",
+      "coffee",
+      "uber eats",
+      "ubereats",
+      "doordash",
+      "skipthedishes",
+      "skip the dishes",
+      "grocery",
+      "loblaw",
+      "no frills",
+      "nofrills",
+      "metro",
+      "sobeys",
+      "freshco",
+      "food basics",
+      "fortinos",
+      "farm boy",
+      "t&t",
+      "longo",
+      "bakery",
+      "sweets",
+    ],
+  ],
+  [
+    "shopping",
+    [
+      "amazon",
+      "walmart",
+      "costco",
+      "winners",
+      "marshalls",
+      "homesense",
+      "canadian tire",
+      "best buy",
+      "ikea",
+      "dollarama",
+      "sephora",
+      "h&m",
+      "zara",
+      "uniqlo",
+      "indigo",
+      "apple store",
+      "store",
+      "shop",
+    ],
+  ],
 ];
 
 // Each word must start a word in the description, so "rent" matches
@@ -302,7 +471,9 @@ function mapFromHeader(header: string[]): ColumnMap | null {
     if (c.includes("balance")) used.add(i);
   });
 
-  const debit = pick((c) => /debit|withdraw|money out|paid out|charges?$/.test(c));
+  const debit = pick((c) =>
+    /debit|withdraw|money out|paid out|charges?$/.test(c),
+  );
   const credit = pick((c) => /credit|deposit|money in|paid in/.test(c));
 
   const amount: number[] = [];
@@ -315,14 +486,20 @@ function mapFromHeader(header: string[]): ColumnMap | null {
   }
 
   const typeColumn = pick(
-    (c) => !c.includes("account") && (/^(transaction )?type$/.test(c) || c === "debit/credit" || c === "dr/cr"),
+    (c) =>
+      !c.includes("account") &&
+      (/^(transaction )?type$/.test(c) ||
+        c === "debit/credit" ||
+        c === "dr/cr"),
   );
 
   const description: number[] = [];
   let d: number;
   while (
     (d = pick((c) =>
-      /desc|memo|payee|details|narrative|merchant|name|particulars|reference|^transaction$/.test(c),
+      /desc|memo|payee|details|narrative|merchant|name|particulars|reference|^transaction$/.test(
+        c,
+      ),
     )) >= 0
   ) {
     description.push(d);
@@ -375,7 +552,11 @@ function mapWithoutHeader(rows: string[][]): ColumnMap | null {
   const fillRate = (col: number) =>
     sample.filter((r) => (r[col] ?? "") !== "").length / sample.length;
 
-  if (numeric.length >= 2 && fillRate(numeric[0]) < 0.95 && fillRate(numeric[1]) < 0.95) {
+  if (
+    numeric.length >= 2 &&
+    fillRate(numeric[0]) < 0.95 &&
+    fillRate(numeric[1]) < 0.95
+  ) {
     return {
       date,
       description: text,
