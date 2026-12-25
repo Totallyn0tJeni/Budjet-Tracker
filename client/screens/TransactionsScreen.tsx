@@ -1,17 +1,24 @@
 import React, { useCallback, useState } from "react";
-import { View, StyleSheet, FlatList, RefreshControl } from "react-native";
+import {
+  View,
+  StyleSheet,
+  FlatList,
+  RefreshControl,
+  Pressable,
+} from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { TransactionItem } from "@/components/TransactionItem";
 import { EmptyState } from "@/components/EmptyState";
 import { FAB } from "@/components/FAB";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing } from "@/constants/theme";
+import { Spacing, BorderRadius, BudgetColors } from "@/constants/theme";
 import { getTransactions } from "@/lib/storage";
 import { Transaction } from "@/types/budget";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
@@ -60,6 +67,26 @@ export default function TransactionsScreen() {
   const handleAddTransaction = () => {
     navigation.navigate("AddTransaction");
   };
+
+  const handleImport = () => {
+    navigation.navigate("ImportTransactions");
+  };
+
+  const importButton = (
+    <Pressable
+      style={[
+        styles.importButton,
+        { backgroundColor: theme.backgroundDefault, borderColor: BudgetColors.border },
+      ]}
+      onPress={handleImport}
+      accessibilityRole="button"
+    >
+      <Feather name="upload" size={16} color={BudgetColors.primary} />
+      <ThemedText type="small" style={styles.importText}>
+        Import from a bank file
+      </ThemedText>
+    </Pressable>
+  );
 
   const groupedTransactions: GroupedTransactions[] = transactions.reduce(
     (groups: GroupedTransactions[], transaction) => {
@@ -124,12 +151,16 @@ export default function TransactionsScreen() {
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
+        ListHeaderComponent={transactions.length > 0 ? importButton : null}
         ListEmptyComponent={
-          <EmptyState
-            image={require("../../assets/images/empty-transactions.png")}
-            title="No transactions yet"
-            subtitle="Tap the + button to add your first transaction"
-          />
+          <View>
+            <EmptyState
+              image={require("../../assets/images/empty-transactions.png")}
+              title="No transactions yet"
+              subtitle="Tap the + button to add your first transaction, or import them from your bank"
+            />
+            {importButton}
+          </View>
         }
       />
       <FAB onPress={handleAddTransaction} />
@@ -146,6 +177,23 @@ const styles = StyleSheet.create({
   },
   group: {
     marginBottom: Spacing.lg,
+  },
+  importButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
+    gap: Spacing.sm,
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+    marginBottom: Spacing.lg,
+    marginTop: Spacing.md,
+  },
+  importText: {
+    color: BudgetColors.primary,
+    fontWeight: "600",
   },
   dateHeader: {
     marginBottom: Spacing.sm,

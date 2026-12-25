@@ -5,19 +5,36 @@ import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { LinearGradient } from "expo-linear-gradient";
 import { Feather } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, BudgetColors } from "@/constants/theme";
+import { RootStackParamList } from "@/navigation/RootStackNavigator";
+
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
+  const navigation = useNavigation<NavigationProp>();
 
-  const settingsItems = [
+  const settingsItems: {
+    icon: string;
+    label: string;
+    value: string;
+    onPress?: () => void;
+  }[] = [
+    {
+      icon: "upload",
+      label: "Import from a bank file",
+      value: "",
+      onPress: () => navigation.navigate("ImportTransactions"),
+    },
     { icon: "moon", label: "Appearance", value: "System" },
     { icon: "dollar-sign", label: "Currency", value: "USD" },
     { icon: "bell", label: "Notifications", value: "On" },
@@ -69,6 +86,7 @@ export default function ProfileScreen() {
           {settingsItems.map((item, index) => (
             <Pressable
               key={item.label}
+              onPress={item.onPress}
               style={[
                 styles.settingsItem,
                 index < settingsItems.length - 1 && {
