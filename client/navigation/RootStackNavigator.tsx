@@ -3,12 +3,14 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import MainTabNavigator from "@/navigation/MainTabNavigator";
 import AddTransactionScreen from "@/screens/AddTransactionScreen";
 import AddBudgetScreen from "@/screens/AddBudgetScreen";
+import ImportTransactionsScreen from "@/screens/ImportTransactionsScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type RootStackParamList = {
   Main: undefined;
   AddTransaction: undefined;
   AddBudget: undefined;
+  ImportTransactions: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -37,6 +39,14 @@ export default function RootStackNavigator() {
         options={{
           presentation: "modal",
           headerTitle: "New Budget",
+        }}
+      />
+      <Stack.Screen
+        name="ImportTransactions"
+        component={ImportTransactionsScreen}
+        options={{
+          presentation: "modal",
+          headerTitle: "Import from Your Bank",
         }}
       />
     </Stack.Navigator>

@@ -15,12 +15,14 @@ import { Feather } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/ThemedText";
 import { SummaryCard } from "@/components/SummaryCard";
+import { MonthlyChart } from "@/components/MonthlyChart";
 import { TransactionItem } from "@/components/TransactionItem";
 import { EmptyState } from "@/components/EmptyState";
 import { FAB } from "@/components/FAB";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, BudgetColors } from "@/constants/theme";
 import { getTransactions } from "@/lib/storage";
+import { getMonthlyTotals } from "@/lib/monthly";
 import { Transaction, getCategoryInfo, CategoryType } from "@/types/budget";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 
@@ -83,6 +85,8 @@ export default function OverviewScreen() {
     .reduce((sum, t) => sum + t.amount, 0);
 
   const recentTransactions = thisMonthTransactions.slice(0, 5);
+
+  const monthlyTotals = getMonthlyTotals(transactions, 6);
 
   const categoryTotals = thisMonthTransactions
     .filter((t) => t.type === "expense")
@@ -160,6 +164,13 @@ export default function OverviewScreen() {
         </ThemedText>
 
         <SummaryCard income={income} expenses={expenses} />
+
+        <View style={styles.section}>
+          <ThemedText type="h4" style={styles.sectionTitle}>
+            Last 6 Months
+          </ThemedText>
+          <MonthlyChart months={monthlyTotals} />
+        </View>
 
         {topCategories.length > 0 ? (
           <View style={styles.section}>

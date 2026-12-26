@@ -27,6 +27,26 @@ export async function saveTransaction(
   }
 }
 
+/**
+ * Saves many transactions at once, such as rows from a bank file, and keeps
+ * the whole list in date order, newest first.
+ */
+export async function saveTransactions(
+  newTransactions: Transaction[],
+): Promise<void> {
+  try {
+    const transactions = await getTransactions();
+    const merged = [...newTransactions, ...transactions];
+    merged.sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    );
+    await AsyncStorage.setItem(TRANSACTIONS_KEY, JSON.stringify(merged));
+  } catch (error) {
+    console.error("Error saving transactions:", error);
+    throw error;
+  }
+}
+
 export async function deleteTransaction(id: string): Promise<void> {
   try {
     const transactions = await getTransactions();
